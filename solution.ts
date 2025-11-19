@@ -1,31 +1,90 @@
-/*
-- This solution.ts file is an example; replace it with your own code.
-- Use the same function names and parameter names as in the problem statement.
-- Write only the code inside the function bodies and return the result.
-- Do not use any console.log statements or comments.
-*/
+type StringNumberBoolean = string | number | boolean;
 
-const getSwallowVelocity = (type: 'african' | 'european'): string => {
-  if (type === 'african') {
-    return 'Roughly 11 meters per second.';
-  }
-  return "I... I don't know that!";
+const formatValue = (value: StringNumberBoolean): StringNumberBoolean => {
+       if (typeof value === "string") {
+        return value.toUpperCase();
+       } else if (typeof value === "number") {
+        return value * 10;
+       } else {
+        return !value;
+       }
 };
 
-const isCatLiquid = (isAsleep: boolean, containerShape: string): boolean => {
-  return isAsleep && containerShape !== 'none';
+type StringOrArray = string | any[];
+
+const getLength = (data: StringOrArray): number => {
+   return data.length;
 };
 
-class Wizard {
-  name: string;
-  favoriteSpell: string;
+class Person {
+    public constructor(public name: string, public age: number) {}
+    getDetails(): string {
+        return `'Name: ${this.name}, Age: ${this.age}'`;
+    }
+};
 
-  constructor(name: string, favoriteSpell: string) {
-    this.name = name;
-    this.favoriteSpell = favoriteSpell;
+type Item = {
+  title: string;
+  rating: number;
+};
+
+const filterByRating = (input: Item[]): Item[] => {
+  return input.filter(item => item.rating >= 4);
+};
+
+type item = {
+    id: number;
+    name: string;
+    email: string;
+    isActive: boolean;
+}
+
+function filterActiveUsers(input: item[]): item[] {
+   return input.filter(item => item.isActive);
+};
+
+interface Book {
+    title: string;
+    author: string;
+    publishedYear: number;
+    isAvailable: boolean;
+}
+
+function printBookDetails(input: Book) {
+    console.log(`Title: ${input.title}, Author: ${input.author}, Published: ${input.publishedYear}, Available: ${input.isAvailable ? "Yes" : "No"}`);
+}
+
+function getUniqueValues<T extends string | number>(
+  arr1: T[],
+  arr2: T[]
+): T[] {
+  const taken: { [key: string]: true } = {};
+  const uniqueArr: T[] = [];
+
+  function addValue(value: T) {
+    const key = String(value);
+    if (!taken[key]) {
+      taken[key] = true;
+      uniqueArr[uniqueArr.length] = value;
+    }
   }
 
-  castSpell(): string {
-    return `${this.name} casts ${this.favoriteSpell}!`;
-  }
+  for (let i = 0; i < arr1.length; i++) addValue(arr1[i]!);
+  for (let i = 0; i < arr2.length; i++) addValue(arr2[i]!);
+
+  return uniqueArr;
+}
+
+type Products = {
+    name: string,
+    price: number,
+    quantity: number,
+    discount?: number;
+}
+
+const calculateTotalPrice = (products: Products[]): number => {
+     return products.reduce((count, item)=> {
+      let Price = item.discount ? item.price - (item.price * item.discount)/100 : item.price;
+       return count + Price * item.quantity;
+    }, 0)
 }
